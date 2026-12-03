@@ -11,6 +11,7 @@
 
 #include <boost/functional/hash.hpp>
 
+#include "core/algorithms/ind/aind_metric/aind_metric_calculator.h"
 #include "core/config/indices/option.h"
 #include "core/config/tabular_data/input_table_type.h"
 #include "core/config/tabular_data/input_tables/option.h"
@@ -83,6 +84,7 @@ void INDVerifier::ExecuteInternal() {
     /* Perform a projection of the fixed dataset stream. */
     using StreamProjection = model::DatasetStreamProjection<FixedStream>;
     using Row = StreamProjection::Row;
+    using MetricCalculator = algos::aind_metric_calculator::AINDMetricCalculator;
 
     config::InputTable const& lhs_table = input_tables_.front();
     config::InputTable const& rhs_table = input_tables_.back();
@@ -132,7 +134,9 @@ void INDVerifier::ExecuteInternal() {
     }
 
     model::TupleIndex lhs_cardinality = lhs_rows.size();
-    error_ = static_cast<Error>(GetViolatingClustersCount()) / lhs_cardinality;
+
+    error_ = static_cast<Error>(MetricCalculator::CalculateError(
+            AINDMeasure::kG3Prime, GetViolatingClustersCount(), lhs_cardinality));
 }
 
 }  // namespace algos
