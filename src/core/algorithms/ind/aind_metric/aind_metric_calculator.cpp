@@ -18,8 +18,8 @@ double AINDMetricCalculator::CalculateG3Prime(size_t violating_unique_count,
     return static_cast<double>(violating_unique_count) / static_cast<double>(lhs_unique_count);
 }
 
-double AINDMetricCalculator::CalculateError(AINDMeasure metric, size_t violating_count,
-                                            size_t lhs_count) {
+config::ErrorType AINDMetricCalculator::CalculateError(AINDMeasure metric, size_t violating_count,
+                                                       size_t lhs_count) {
     switch (metric) {
         case AINDMeasure::kG3:
             return 1.0 - CalculateG3(violating_count, lhs_count);
@@ -29,6 +29,22 @@ double AINDMetricCalculator::CalculateError(AINDMeasure metric, size_t violating
     }
 
     return 0.0;
+}
+
+config::ErrorType AINDMetricCalculator::CalculateError(AINDMeasure measure,
+                                                       size_t violating_rows_count,
+                                                       size_t lhs_rows_count,
+                                                       size_t violating_clusters_count,
+                                                       size_t lhs_unique_count) {
+    switch (measure) {
+        case AINDMeasure::kG3:
+            return 1.0 - CalculateG3(violating_rows_count, lhs_rows_count);
+
+        case AINDMeasure::kG3Prime:
+            return CalculateG3Prime(violating_clusters_count, lhs_unique_count);
+    }
+
+    throw std::logic_error("Unknown AIND measure");
 }
 
 }  // namespace algos::aind_metric_calculator

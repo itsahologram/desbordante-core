@@ -77,6 +77,6 @@ std::string_view const kDODLeftOrdering =
         c<S("Ordering of the left attribute of OC or OD to use\n"), m<algos::od::Ordering>>;
 std::string_view const kDConditionType =
         c<S("CIND condition types to use\n"), m<algos::cind::CondType>>;
-std::string_view const kDAINDMetric = c<S("AIND metric to calculate\n"), m<algos::AINDMeasure>>;
+std::string_view const kDAindMeasure = c<S("AIND error measure to use\n"), m<algos::AINDMeasure>>;
 std::string_view const kDAlgoType = c<S("CIND algorithm types to use\n"), m<algos::cind::AlgoType>>;
 }  // namespace config::descriptions
